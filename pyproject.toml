@@ -1,0 +1,33 @@
+[project]
+name = "Weather-MCP"
+version = "0.1.0"
+description = "MCP server for 3-day weather forecasts using WeatherAPI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.10.5",
+    "mcp[cli]>=1.9.4",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0"
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+select = ["E", "F", "I", "UP", "A"]
+ignore = ["D203"]
+
+[tool.black]
+line-length = 120
+target-version = ["py311"]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "ruff",
+    "black",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.0.0",
+    "coverage",
+    "pytest-cov",
+]
